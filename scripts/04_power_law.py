@@ -5,12 +5,13 @@ import numpy as np
 import pandas as pd
 
 edges = pd.read_csv("data/processed/XJ098_string_015.tsv", sep="\t")
-# Чистка дупликатов
+# Deduplicate undirected edges and compute node degrees
 pairs = set(
     tuple(sorted([a, b])) for a, b in zip(edges["#node1"], edges["node2"])
 )
 deg = Counter(u for pair in pairs for u in pair)
 
+# Calculate degree distribution P(k)
 freq = Counter(deg.values())
 k = np.array(sorted(freq.keys()), dtype=float)
 pk = np.array([freq[x] for x in k], dtype=float)

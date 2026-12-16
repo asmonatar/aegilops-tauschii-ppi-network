@@ -27,7 +27,7 @@ for geno in ["XJ098", "XJ002"]:
         print(df[["shared name", "gene_id", "log2FC"]].to_string(index=False))
 
     consensus = set.intersection(*top_genes.values())
-     print(f"\nConsensus hubs (across all 4 methods): {consensus}")
+    print(f"\nConsensus hubs (across all 4 methods): {consensus}")
     if geno == "XJ098":
         print(f"Matched target candidates: {consensus & TARGETS_098}")
     else:
