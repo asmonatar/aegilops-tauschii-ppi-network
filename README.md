@@ -110,3 +110,27 @@ Domain and pathway annotation via **STRING Enrichment** revealed four coordinate
 * **Stress-Responsive Transcription Factors:** Heat shock transcription factors (`A0A453JC27`, `A0A453H433`), C2H2 zinc-finger proteins (`A0A453FW23`), jasmonate-signaling Tify/JAZ regulators (`A0A453IXF8`), and VQ motif-containing proteins (`A0A453M0G6`).
 * **Signal Transduction:** Serine/threonine protein kinases (`A0A453DBQ3`, `A0A453GYK2`, `A0A452ZQY9`) and a PPM-type protein phosphatase (`A0A453KLY0`).
 * **Cell Wall Remodeling & Water Transport:** Expansin-like protein (`A0A453JE17`), xyloglucan endotransglucosylase/hydrolase (`A0A453CTK2`), glycosyl hydrolase family 17 (`A0A452YZF1`), FAS1 domain protein (`A0A453F786`), and an MIP aquaporin (`A0A452YLH5`).
+
+## Usage
+
+### 1. Data Preprocessing & ID Mapping (Python)
+Install dependencies and run the preprocessing scripts to extract DEG tables, clean gene IDs, map them to UniProtKB, and evaluate the degree distribution:
+```bash
+pip install -r requirements.txt
+python scripts/01_excel_to_csv.py
+python scripts/02_prepare_deg.py
+python scripts/03_map_uniprot.py
+python scripts/04_power_law.py
+```
+
+### 2. Network Construction & Interactive Analysis (STRING & Cytoscape)
+* **STRING v12.0:** Upload `data/processed/*_uniprot_ids.txt` (*Aegilops tauschii subsp. strangulata*, TaxID `200361`, confidence score $\ge 0.150$, `0` additional interactors) and export the short tabular network (`.tsv`).
+* **Cytoscape (v3.10+):** Import the `.tsv` networks and attach `data/processed/*_uniprot.csv` to map `log2FC` values. Run **NetworkAnalyzer** for global topology, **cytoHubba** (`Degree`, `MCC`, `MNC`, `EPC`) for hub ranking, and **CytoCluster** (`IPCA`) + **stringApp** for module detection and functional enrichment.
+* *(Optional)* Open the pre-computed workspace directly from `results/sessions/*.cys`.
+
+### 3. Consensus Hub Summarization (Python)
+After exporting the top-10 hub tables from **cytoHubba** into `results/tables/`, run the summary script to cross-reference algorithms and map UniProt accessions back to *Aet v4.0* gene IDs:
+```bash
+python scripts/05_summarize_hubs.py
+```
+
